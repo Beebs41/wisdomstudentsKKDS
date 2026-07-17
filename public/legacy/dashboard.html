@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | Wisdom Students</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#ffffff">
+    
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#1a365d">
+    <link rel="apple-touch-icon" href="./assets/icon-192.png">
+
+    <link rel="stylesheet" href="./css/global.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+</head>
+<body>
+
+<nav class="glass-header">
+    <div class="header-container">
+        <div class="header-brand">
+            <a href="index.html" class="home-btn" title="Back to Home">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Home
+            </a>
+            <div class="brand-group">
+                <img src="./assets/logo.jpg" alt="Logo" class="nav-logo" id="main-logo" onerror="this.style.display='none'">
+                <div class="nav-title">Wisdom Admin</div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <div class="switch-container">
+                <label class="switch">
+                    <input checked id="theme-toggle" type="checkbox" onchange="toggleTheme()">
+                    <span class="slider"><div class="star star_1"></div><div class="star star_2"></div><div class="star star_3"></div><svg viewBox="0 0 16 16" class="cloud_1 cloud"><path transform="matrix(.77976 0 0 .78395-299.99-418.63)" fill="#fff" d="m391.84 540.91c-.421-.329-.949-.524-1.523-.524-1.351 0-2.451 1.084-2.485 2.435-1.395.526-2.388 1.88-2.388 3.466 0 1.874 1.385 3.423 3.182 3.667v.034h12.73v-.006c1.775-.104 3.182-1.584 3.182-3.395 0-1.747-1.309-3.186-2.994-3.379.007-.106.011-.214.011-.322 0-2.707-2.271-4.901-5.072-4.901-2.073 0-3.856 1.202-4.643 2.925"></path></svg></span>
+                </label>
+            </div>
+            <div id="header-logout-container" style="display: none;">
+                <button class="primary-btn" style="background: #e2e8f0; color: #4a5568; padding: 8px 16px; box-shadow: none;" onclick="logOut()">Log Out</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div id="login-screen">
+        <h2 style="margin-top: 0; color: #1a365d;">Coordinator Login</h2>
+        <div id="login-error" style="color:red; font-size: 13px; font-weight: bold; margin-bottom: 15px; display:none;">Invalid Credentials</div>
+        <form onsubmit="handleLogin(event)">
+            <div class="input-group"><label>Username</label><input type="text" id="username" required></div>
+            <div class="input-group"><label>Password / PIN</label><input type="password" id="password" required></div>
+            <button type="submit" class="primary-btn" id="login-btn" style="width: 100%;">Secure Login</button>
+        </form>
+    </div>
+
+    <div id="dashboard-screen" style="display: none;">
+        <div class="dash-header-row">
+            <div><h1>Data Dashboard</h1><div class="role-badge" id="user-role-badge">Role: Unknown</div></div>
+            <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+                <div class="view-toggle" id="view-toggle-container" style="display: none;">
+                    <button id="btn-view-camp" class="toggle-btn active" onclick="switchMainView('camp')">Camps</button>
+                    <button id="btn-view-zone" class="toggle-btn" onclick="switchMainView('zone')">Zones</button>
+                    <button id="btn-view-quiz" class="toggle-btn" onclick="switchMainView('quiz')">Quizzes</button>
+                    <button id="btn-view-scanner" class="toggle-btn" onclick="switchMainView('scanner')">📷 Scanner</button>
+                    <button id="btn-view-settings" class="toggle-btn" onclick="switchMainView('settings')">⚙️ Settings</button>
+                </div>
+                <button class="primary-btn" id="refresh-dash-btn" onclick="refreshDashboardData()">Refresh Data</button>
+            </div>
+        </div>
+        
+        <div id="view-camps-zones">
+            <div class="metrics-container" id="metrics-container">
+                <div class="metric-card summary-card">
+                    <div class="m-title">Total Registrations</div>
+                    <div class="m-value" id="m-total-regs">0</div>
+                    <div class="m-subtitle">Across all active camps</div>
+                </div>
+                <div class="metric-card summary-card">
+                    <div class="m-title">Estimated Revenue</div>
+                    <div class="m-value" id="m-total-rev">₹0</div>
+                    <div class="m-subtitle">Based on camp fees</div>
+                </div>
+                <div class="metric-card chart-card">
+                    <canvas id="genderChart"></canvas>
+                </div>
+                <div class="metric-card chart-card">
+                    <canvas id="zoneChart"></canvas>
+                </div>
+            </div>
+
+            <div class="metrics-container advanced-metrics" id="advanced-metrics">
+                <div class="metric-card chart-card">
+                    <h4 class="chart-title">Registration Trend</h4>
+                    <canvas id="trendChart"></canvas>
+                </div>
+                <div class="metric-card chart-card">
+                    <h4 class="chart-title">Payment Methods</h4>
+                    <canvas id="paymentChart"></canvas>
+                </div>
+                <div class="metric-card chart-card">
+                    <h4 class="chart-title">Class Distribution</h4>
+                    <canvas id="classChart"></canvas>
+                </div>
+            </div>
+
+            <div class="camp-cards-container" id="cards-list"></div>
+        </div>
+        
+        <div id="view-quizzes" class="hidden">
+            <div id="quiz-list-view">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px;">
+                    <div><h2 style="margin-bottom: 5px;">Quiz Manager</h2><p style="margin: 0; color: #718096; font-size: 14px;">Create, edit, and publish challenges.</p></div>
+                    <button class="action-btn" onclick="openCreateModal()">+ Create New Quiz</button>
+                </div>
+                <div class="grid-3" id="quiz-grid"></div>
+            </div>
+            <div id="quiz-editor-view" class="hidden quiz-inputs">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+                    <button class="view-btn" onclick="closeEditor()">&#8592; Back</button>
+                    <button class="action-btn" id="save-quiz-btn" onclick="saveQuizToServer()">💾 Save & Publish</button>
+                </div>
+                <div class="controls-card" style="margin-bottom: 30px;">
+                    <h2 style="border-bottom: 2px solid #edf2f7; padding-bottom: 10px;">General Settings</h2>
+                    <div class="options-grid">
+                        <div><label>Quiz ID</label><input type="text" id="edit-q-id" style="background: #f1f5f9;"></div>
+                        <div><label>Quiz Title</label><input type="text" id="edit-q-title"></div>
+                        <div><label>Category</label><select id="edit-q-category"><option value="All">All</option><option value="Kids">Kids</option><option value="Junior">Junior</option><option value="Senior">Senior</option></select></div>
+                        <div><label>Status</label><select id="edit-q-status"><option value="Active">Active</option><option value="Draft">Draft</option></select></div>
+                        <div><label>Banner Text</label><input type="text" id="edit-q-banner"></div>
+                        <div><label>Quiz Mode</label><select id="edit-q-mode"><option value="timed">Timed</option><option value="untimed">Untimed</option></select></div>
+                        <div style="grid-column: 1 / -1;"><label>Reveal Answers</label><select id="edit-q-reveal"><option value="FALSE">Secure</option><option value="TRUE">Learning (Reveal)</option></select></div>
+                    </div>
+                </div>
+                <div class="controls-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #edf2f7; padding-bottom: 10px; margin-bottom: 20px;">
+                        <h2 style="margin: 0;">Questions Database</h2><button class="action-btn" onclick="addQuestionBlock()">+ Add Question</button>
+                    </div>
+                    <div id="questions-container"></div>
+                    <div style="text-align: center; margin-top: 30px;"><button class="view-btn" style="width: 100%; border-style: dashed;" onclick="addQuestionBlock()">+ Add Another Question</button></div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="view-settings" class="hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <div><h2 style="margin: 0; color: #1a365d;">System Configuration</h2></div>
+                <button class="primary-btn" id="save-settings-btn" onclick="saveAllSettings()" style="background: linear-gradient(135deg, #d69e2e 0%, #b7791f 100%); width: auto; font-size: 13px;">💾 Save All Settings</button>
+            </div>
+            <div class="controls-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #edf2f7; padding-bottom: 15px; margin-bottom: 20px;">
+                    <h3 style="margin: 0; color: #2d3748;">Active Camp Locations</h3><button class="action-btn" onclick="addCampRow()">+ Add Camp</button>
+                </div>
+                <div style="display: grid; grid-template-columns: 2fr 2fr 2fr 1fr auto; gap: 15px; margin-bottom: 10px; padding: 0 15px; font-weight: 900; font-size: 11px; color: #a0aec0; text-transform: uppercase;">
+                    <div>Camp Name</div><div>Logo Image URL</div><div>Coordinator Email</div><div>Status</div><div>Action</div>
+                </div>
+                <div id="camp-settings-container"></div>
+            </div>
+            <div class="controls-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #edf2f7; padding-bottom: 15px; margin-bottom: 20px;">
+                    <h3 style="margin: 0; color: #2d3748;">Global App Variables</h3><button class="action-btn" onclick="addSettingRow()">+ Add Variable</button>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 2fr auto; gap: 15px; margin-bottom: 10px; padding: 0 15px; font-weight: 900; font-size: 11px; color: #a0aec0; text-transform: uppercase;">
+                    <div>System Key</div><div>Value</div><div>Action</div>
+                </div>
+                <div id="global-settings-container"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="view-scanner" class="hidden">
+            <div style="max-width: 500px; margin: 0 auto; text-align: center;">
+                <div style="margin-bottom: 25px;">
+                    <h2 style="color: #1a365d; margin-bottom: 5px;">Camp Day Check-in</h2>
+                    <p style="color: #718096; font-size: 14px; margin: 0;">Point your camera at a student's ticket QR.</p>
+                </div>
+                
+                <div class="controls-card" style="padding: 20px;">
+                    <div id="qr-reader" style="width: 100%; border-radius: 16px; overflow: hidden; margin-bottom: 20px; border: 2px solid #edf2f7;"></div>
+                    
+                    <div id="scan-result" style="min-height: 60px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; border-radius: 12px; padding: 15px; margin-bottom: 25px; background: #f1f5f9; color: #4a5568; border: 1px solid #e2e8f0; transition: all 0.3s ease;">
+                        Waiting for scan...
+                    </div>
+                    
+                    <div style="border-top: 2px dashed #edf2f7; padding-top: 20px;">
+                        <h4 style="margin: 0 0 10px; color: #a0aec0; text-transform: uppercase; font-size: 11px; letter-spacing: 1px;">Manual ID Entry</h4>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="manual-reg-id" placeholder="Enter ID (e.g. 26012345)" style="flex: 1; padding: 12px; border-radius: 12px; border: 2px solid #e2e8f0; font-size: 14px; font-weight: 700;">
+                            <button class="primary-btn" onclick="processScan(document.getElementById('manual-reg-id').value)">Verify</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+<div id="details-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modal-title">Details</h2>
+            <button class="close-btn" onclick="closeModal()">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="summary-boxes">
+                <div class="summary-box"><div class="sb-title">Total</div><div class="sb-value" id="mod-total">0</div></div>
+                <div class="summary-box"><div class="sb-title">Boys</div><div class="sb-value" id="mod-boys">0</div></div>
+                <div class="summary-box"><div class="sb-title">Girls</div><div class="sb-value" id="mod-girls" style="color: #d53f8c;">0</div></div>
+            </div>
+            <div class="controls-card">
+                <div class="filters-row" id="filters-container"></div>
+                <div>
+                    <label style="font-size: 11px; font-weight: 900; color: #718096; text-transform: uppercase; margin-bottom: 8px; display:block;">Export & Comms:</label>
+                    <div class="checkbox-grid" id="export-columns-grid"></div>
+                    
+                    <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+                        <button class="primary-btn" style="background: #38a169; flex: 1; min-width: 150px;" onclick="executeExport()">📊 Export to Excel</button>
+                        <button class="primary-btn" style="background: #25D366; flex: 1; min-width: 150px;" onclick="openBroadcastUI()">💬 WhatsApp Broadcast</button>
+                        <button class="primary-btn" id="bulk-cert-btn" style="background: #d69e2e; flex: 1; min-width: 150px;" onclick="bulkDownloadCertificates()">🎓 Bulk Certificates</button>
+                        <button class="primary-btn" style="background: #8B5CF6; flex: 1; min-width: 150px;" onclick="openDesigner()">🎨 Design Layout</button>
+                    </div>
+
+                    <div id="broadcast-ui" style="display: none; margin-top: 20px; padding: 15px; border: 2px solid #25D366; border-radius: 12px; background: #f0fdf4;">
+                        <h4 style="margin: 0 0 10px; color: #166534;">Broadcast Message</h4>
+                        <textarea id="broadcast-msg" rows="3" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #bbf7d0; margin-bottom: 10px; font-family: inherit; font-size: 13px;">Hi [Name], this is a reminder regarding the upcoming Wisdom Summer Camp.</textarea>
+                        <button class="primary-btn" style="background: #16a34a; width: 100%;" onclick="generateBroadcastLinks()">Generate Links</button>
+                        <div id="broadcast-links-container" style="margin-top: 15px; display: flex; flex-direction: column; gap: 8px; max-height: 200px; overflow-y: auto;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table id="students-table"><thead><tr id="table-header-row"></tr></thead><tbody id="table-body"></tbody></table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="camp-editor-modal" class="hidden" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.7); z-index: 3000; padding: 20px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px);">
+    <div class="modal-content" style="max-width: 900px; height: 90vh;">
+        <div class="modal-header"><h2 id="camp-modal-title">Edit Camp</h2><button class="close-btn" onclick="closeCampEditor()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></div>
+        <div class="modal-body" style="padding: 25px; background: #f8fafc;">
+            <input type="hidden" id="edit-camp-index">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 25px; overflow-y: auto;">
+                <div class="controls-card" style="margin-bottom: 0;">
+                    <h3 style="border-bottom: 2px dashed #edf2f7; padding-bottom: 10px;">📋 General Info</h3>
+                    <label>Camp Name</label><input type="text" id="ec-CampName" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;">
+                    <label>Status</label><select id="ec-Status" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;"><option value="Open">Open</option><option value="Closed">Closed</option></select>
+                    <label>Badge Tag</label><input type="text" id="ec-Badge" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;">
+                    <label>Logo URL</label><input type="text" id="ec-LogoURL" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;">
+                    <label>Allowed Gender</label><select id="ec-AllowedGender" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;"><option value="Both">Both</option><option value="Boy">Boy Only</option><option value="Girl">Girl Only</option></select>
+                    <label>Classes</label><input type="text" id="ec-Classes" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;">
+                </div>
+                <div class="controls-card" style="margin-bottom: 0;">
+                    <h3 style="border-bottom: 2px dashed #edf2f7; padding-bottom: 10px;">📍 Time & Place</h3>
+                    <label>Dates</label><input type="text" id="ec-Dates" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;">
+                    <label>Time</label><input type="text" id="ec-Time" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;">
+                    <label>Duration</label><input type="text" id="ec-Duration" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;">
+                    <label>Location</label><input type="text" id="ec-Location" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;">
+                    <label>Total Seats</label><input type="number" id="ec-TotalSeats" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;">
+                </div>
+                <div class="controls-card" style="margin-bottom: 0;">
+                    <h3 style="border-bottom: 2px dashed #edf2f7; padding-bottom: 10px;">💳 Payment Details</h3>
+                    <label>Registration Fee</label><input type="text" id="ec-Fee" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;">
+                    <label>Payment Mode</label><select id="ec-PaymentMode" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;"><option value="UPI">UPI Only</option><option value="Cash">Cash Only</option><option value="Both">UPI & Cash</option></select>
+                    <label>UPI ID</label><input type="text" id="ec-UpiId" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;">
+                    <label>UPI Number</label><input type="text" id="ec-UPINumber" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;">
+                    <label>Payee Name</label><input type="text" id="ec-PayeeName" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;">
+                </div>
+                <div class="controls-card" style="margin-bottom: 0;">
+                    <h3 style="border-bottom: 2px dashed #edf2f7; padding-bottom: 10px;">🔗 Links & Comms</h3>
+                    <label>Coordinator Email</label><input type="text" id="ec-CoordinatorEmail" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;">
+                    <label>Coordinator Phone</label><input type="text" id="ec-CoordinatorPhone" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;">
+                    <label>WhatsApp (Boys)</label><input type="text" id="ec-WhatsAppLinkBoys" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;">
+                    <label>WhatsApp (Girls)</label><input type="text" id="ec-WhatsAppLinkGirls" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;">
+                    <label>Girls Form Link</label><input type="text" id="ec-GirlsFormLink" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;">
+                </div>
+            </div>
+            <div style="margin-top: 25px; display: flex; gap: 15px; justify-content: flex-end;">
+                <button class="danger-btn" style="width: auto; padding:12px 20px; font-size:13px; border-radius:12px; cursor:pointer;" onclick="closeCampEditor()">Cancel</button>
+                <button class="primary-btn" style="width: auto; background: #38a169;" onclick="saveCampToMemory()">✔ Apply Changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<template id="question-template">
+    <div class="question-block">
+        <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px; font-weight: 900; color: #2b6cb0;">
+            <span class="q-number">Question X</span><button class="danger-btn" onclick="this.parentElement.parentElement.remove(); updateQuestionNumbers();">🗑 Delete</button>
+        </div>
+        <label>Question Text</label><textarea class="q-text" rows="2" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0; font-family: inherit; font-size: 14px; font-weight: 600;"></textarea>
+        <div class="options-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div><label>Option A</label><input type="text" class="q-optA" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;"></div>
+            <div><label>Option B</label><input type="text" class="q-optB" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;"></div>
+            <div><label>Option C</label><input type="text" class="q-optC" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;"></div>
+            <div><label>Option D</label><input type="text" class="q-optD" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;"></div>
+        </div>
+        <div class="settings-grid" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 15px;">
+            <div><label>Correct Answer</label><select class="q-correct" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div>
+            <div><label>Points</label><input type="number" class="q-points" value="10" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;"></div>
+            <div><label>Timer</label><input type="number" class="q-timer" value="15" style="width:100%; padding:10px; border-radius:8px; border:2px solid #e2e8f0;"></div>
+        </div>
+    </div>
+</template>
+
+<div id="certificate-container" style="position: absolute; left: -9999px; top: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.9); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+    
+    <div style="background: white; padding: 15px 30px; border-radius: 8px; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+        <h3 style="margin: 0 0 10px 0; color: #1a365d;">Visual Layout Editor</h3>
+        <p style="margin: 0 0 15px 0; font-size: 13px; color: #4a5568;">Click and drag the text up or down to align it with your background lines.</p>
+        <button class="primary-btn" style="background: #16a34a; width: 100%;" onclick="closeDesigner()">💾 Save & Close</button>
+    </div>
+
+    <div id="cert-capture-area" style="width: 1000px; height: 700px; transform: scale(0.6); transform-origin: top center; background-image: url('./assets/Blank_Certificate.png'); background-size: cover; background-position: center; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.8);">
+        
+        <div id="cert-name-display" class="draggable-item" style="position: absolute; top: 350px; left: 0; width: 100%; text-align: center; font-size: 55px; color: #1a365d; font-family: 'Georgia', serif; font-style: italic; font-weight: bold; cursor: grab;">
+            [Student Name]
+        </div>
+
+        <div id="cert-camp-display" class="draggable-item" style="position: absolute; top: 480px; left: 0; width: 100%; text-align: center; font-size: 22px; color: #4a5568; font-family: 'Arial', sans-serif; cursor: grab;">
+            [Camp Name]
+        </div>
+
+    </div>
+</div>
+
+<script src="./js/config.js"></script>
+<script src="./js/dashboard.js"></script>
+</body>
+</html>

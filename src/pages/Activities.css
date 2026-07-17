@@ -1,0 +1,74 @@
+.activities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.activity-card {
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+}
+
+.activity-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.activity-category {
+  color: var(--secondary);
+  background: rgba(214, 158, 46, 0.1);
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.activity-date {
+  color: var(--text-muted);
+}
+
+.activity-card h3 {
+  font-size: 22px;
+  color: var(--primary);
+  margin-bottom: 15px;
+  font-weight: 800;
+}
+
+.activity-card p {
+  color: var(--text-main);
+  line-height: 1.7;
+  flex-grow: 1;
+}
+
+.social-cta {
+  text-align: center;
+  padding: 50px;
+  background: linear-gradient(135deg, #f0f7ff, #ffffff);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.social-cta h3 {
+  font-size: 28px;
+  color: var(--primary);
+  margin-bottom: 15px;
+  font-weight: 800;
+}
+
+.social-cta p {
+  color: var(--text-muted);
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.social-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}

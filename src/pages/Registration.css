@@ -1,0 +1,269 @@
+.camps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.camp-card {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.camp-header {
+  margin-bottom: 20px;
+  border-bottom: 2px dashed #e2e8f0;
+  padding-bottom: 15px;
+}
+
+.camp-badge {
+  display: inline-block;
+  background: var(--secondary);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.camp-card h3 {
+  color: var(--primary);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.camp-details {
+  margin-bottom: 25px;
+  flex-grow: 1;
+}
+
+.camp-details p {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.camp-details strong {
+  color: var(--text-muted);
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.mt-3 {
+  margin-top: 15px;
+}
+
+.mt-4 {
+  margin-top: 20px;
+}
+
+/* Wizard */
+.wizard-container {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+  padding: 40px;
+}
+
+.wizard-header {
+  position: relative;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.wizard-header h2 {
+  color: var(--primary);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.back-icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.step {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #edf2f7;
+  color: #a0aec0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.step.active {
+  background: var(--primary);
+  color: white;
+}
+
+.step-line {
+  flex: 1;
+  height: 4px;
+  background: #edf2f7;
+  max-width: 60px;
+  margin: 0 10px;
+}
+
+.form-section h3 {
+  font-size: 20px;
+  color: var(--primary);
+  margin-bottom: 25px;
+  border-bottom: 2px solid #edf2f7;
+  padding-bottom: 10px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 15px;
+  color: var(--text-main);
+  background: #f8fafc;
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  background: white;
+}
+
+.fee-display {
+  font-size: 18px;
+  color: var(--text-main);
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+.fee-display span {
+  font-size: 26px;
+  color: #38a169;
+  font-weight: 900;
+}
+
+.upi-box {
+  background: #ebf8ff;
+  border: 1px dashed #4299e1;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.upi-info {
+  font-size: 15px;
+  color: var(--primary);
+}
+
+/* Success Screen */
+.success-screen {
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+.success-screen h2 {
+  color: var(--primary);
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+.digital-ticket {
+  background: linear-gradient(135deg, #f0f7ff, #ffffff);
+  border: 2px dashed #cbd5e0;
+  padding: 30px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.ticket-title {
+  text-align: center;
+  color: var(--primary);
+  margin-bottom: 20px;
+  font-size: 20px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 15px;
+}
+
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.ticket-row span {
+  color: var(--text-muted);
+}
+
+.ticket-row strong {
+  color: var(--primary);
+}
+
+.success-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+/* Loader */
+.loader-container {
+  text-align: center;
+  padding: 60px;
+  color: var(--text-muted);
+}
+
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid var(--primary);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 15px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

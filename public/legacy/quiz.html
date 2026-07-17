@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | Wisdom Students KKDS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./css/global.css">
+    <link rel="stylesheet" href="./css/quiz.css">
+</head>
+<body>
+
+<nav class="glass-header">
+    <div class="header-container">
+        <div class="header-brand">
+            <a href="index.html" class="home-btn" title="Back to Home">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Home
+            </a>
+            <div class="nav-title">Quizzes</div>
+        </div>
+        <div class="header-actions">
+            <div class="switch-container">
+                <label class="switch">
+                    <input checked id="theme-toggle" type="checkbox" onchange="toggleTheme()">
+                    <span class="slider"><div class="star star_1"></div><div class="star star_2"></div><div class="star star_3"></div><svg viewBox="0 0 16 16" class="cloud_1 cloud"><path transform="matrix(.77976 0 0 .78395-299.99-418.63)" fill="#fff" d="m391.84 540.91c-.421-.329-.949-.524-1.523-.524-1.351 0-2.451 1.084-2.485 2.435-1.395.526-2.388 1.88-2.388 3.466 0 1.874 1.385 3.423 3.182 3.667v.034h12.73v-.006c1.775-.104 3.182-1.584 3.182-3.395 0-1.747-1.309-3.186-2.994-3.379.007-.106.011-.214.011-.322 0-2.707-2.271-4.901-5.072-4.901-2.073 0-3.856 1.202-4.643 2.925"></path></svg></span>
+                </label>
+            </div>
+            <button class="danger-btn" onclick="logOut()" style="margin-left: 10px;">Logout</button>
+        </div>
+    </div>
+</nav>
+
+<div class="quiz-container">
+    
+    <div id="auth-view">
+        <div class="auth-box" id="login-form">
+            <h2>Welcome Back</h2>
+            <p style="color: #718096; margin-bottom: 25px; font-size: 14px;">Enter your details to resume your progress.</p>
+            <form onsubmit="handleAuth(event, 'login')">
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="log-phone" required placeholder="Registered phone">
+                </div>
+                <div class="input-group">
+                    <label>4-Digit PIN</label>
+                    <input type="password" id="log-pin" required placeholder="****" maxlength="4">
+                </div>
+                <button type="submit" class="primary-btn" style="width: 100%;">Login</button>
+            </form>
+            <span class="auth-toggle" onclick="toggleAuthMode('register')">New Student? Register Here</span>
+        </div>
+
+        <div class="auth-box hidden" id="register-form">
+            <h2>Create Profile</h2>
+            <form onsubmit="handleAuth(event, 'register')">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="reg-name" required placeholder="Your name">
+                </div>
+                <div class="input-group">
+                    <label>Category</label>
+                    <select id="reg-category" required style="width:100%; padding:14px; border-radius:12px; background:#f1f5f9; border:2px solid transparent; outline:none; font-weight:600; font-size: 15px;">
+                        <option value="Kids">Kids (Class 1-4)</option>
+                        <option value="Junior">Junior (Class 5-7)</option>
+                        <option value="Senior">Senior (Class 8-10)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="reg-phone" required placeholder="Mobile number">
+                </div>
+                <div class="input-group">
+                    <label>Create a 4-Digit PIN</label>
+                    <input type="password" id="reg-pin" required placeholder="****" maxlength="4">
+                </div>
+                <button type="submit" class="primary-btn" style="width: 100%;">Create Account</button>
+            </form>
+            <span class="auth-toggle" onclick="toggleAuthMode('login')">Already have an account? Login</span>
+        </div>
+    </div>
+
+    <div id="dash-view" class="hidden">
+        <div class="profile-card">
+            <div class="avatar-circle" id="prof-avatar">🧑‍🎓</div>
+            <div class="profile-info">
+                <h3 id="prof-name">Student Name</h3>
+                <p>Category: <span id="prof-cat">Junior</span></p>
+            </div>
+            <div class="score-badge">
+                <span>Total Score</span>
+                <strong id="prof-score">0</strong>
+            </div>
+        </div>
+
+        <h3 style="margin-bottom: 20px;">🔥 Active Challenges</h3>
+        <div class="quiz-grid" id="active-quizzes-grid">
+            </div>
+
+        <h3 style="margin-bottom: 20px;">🏆 Global Leaderboard</h3>
+        <div class="leaderboard-section" id="leaderboard-list">
+            </div>
+    </div>
+
+    <div id="quiz-view" class="hidden">
+        <div class="question-container" id="q-engine">
+            </div>
+    </div>
+
+</div>
+
+<script src="./js/config.js"></script>
+<script src="./js/quiz.js"></script>
+
+</body>
+</html>

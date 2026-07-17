@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisdom Students Kozhikode South</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#1a365d">
+    <link rel="apple-touch-icon" href="./assets/icon-192.png">
+
+    <link rel="stylesheet" href="./css/global.css">
+    <link rel="stylesheet" href="./css/index.css">
+</head>
+
+<body>
+
+    <nav class="glass-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <img src="./assets/Wisdom students logo.png" alt="Logo" class="nav-logo" id="main-logo"
+                    onerror="this.style.display='none'">
+                <div class="nav-title">Kozhikode South</div>
+            </div>
+            <div class="header-actions">
+                <div class="switch-container">
+                    <label class="switch">
+                        <input checked id="theme-toggle" type="checkbox" onchange="toggleTheme()">
+                        <span class="slider">
+                            <div class="star star_1"></div>
+                            <div class="star star_2"></div>
+                            <div class="star star_3"></div>
+                            <svg viewBox="0 0 16 16" class="cloud_1 cloud">
+                                <path transform="matrix(.77976 0 0 .78395-299.99-418.63)" fill="#fff"
+                                    d="m391.84 540.91c-.421-.329-.949-.524-1.523-.524-1.351 0-2.451 1.084-2.485 2.435-1.395.526-2.388 1.88-2.388 3.466 0 1.874 1.385 3.423 3.182 3.667v.034h12.73v-.006c1.775-.104 3.182-1.584 3.182-3.395 0-1.747-1.309-3.186-2.994-3.379.007-.106.011-.214.011-.322 0-2.707-2.271-4.901-5.072-4.901-2.073 0-3.856 1.202-4.643 2.925">
+                                </path>
+                            </svg>
+                        </span>
+                    </label>
+                </div>
+                <button class="nav-support-btn" onclick="window.location.reload();">Home</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <div id="welcome-screen">
+            <div class="intro-box">
+                <h1 id="intro-title">Wisdom Students Kozhikode South</h1>
+                <p id="intro-desc">Loading unforgettable experiences...</p>
+            </div>
+
+            <div id="dynamic-camps-container">
+                <div class="skeleton-card">
+                    <div class="skeleton" style="height: 24px; width: 60%; margin-bottom: 10px;"></div>
+                    <div class="skeleton" style="height: 16px; width: 40%; margin-bottom: 30px;"></div>
+                    <div class="skeleton" style="height: 60px; width: 100%; margin-bottom: 15px; border-radius: 16px;">
+                    </div>
+                    <div class="skeleton" style="height: 60px; width: 100%; margin-bottom: 30px; border-radius: 16px;">
+                    </div>
+                    <div class="skeleton" style="height: 50px; width: 100%; border-radius: 14px;"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton" style="height: 24px; width: 60%; margin-bottom: 10px;"></div>
+                    <div class="skeleton" style="height: 16px; width: 40%; margin-bottom: 30px;"></div>
+                    <div class="skeleton" style="height: 60px; width: 100%; margin-bottom: 15px; border-radius: 16px;">
+                    </div>
+                    <div class="skeleton" style="height: 60px; width: 100%; margin-bottom: 30px; border-radius: 16px;">
+                    </div>
+                    <div class="skeleton" style="height: 50px; width: 100%; border-radius: 14px;"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton" style="height: 24px; width: 60%; margin-bottom: 10px;"></div>
+                    <div class="skeleton" style="height: 16px; width: 40%; margin-bottom: 30px;"></div>
+                    <div class="skeleton" style="height: 60px; width: 100%; margin-bottom: 15px; border-radius: 16px;">
+                    </div>
+                    <div class="skeleton" style="height: 60px; width: 100%; margin-bottom: 30px; border-radius: 16px;">
+                    </div>
+                    <div class="skeleton" style="height: 50px; width: 100%; border-radius: 14px;"></div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div id="form-screen" class="hidden">
+            <div class="form-header-card">
+                <button type="button" class="icon-back-btn" onclick="goBack()">&#8592; Cancel</button>
+                <h2 id="form-title">Camp Registration</h2>
+            </div>
+
+            <div class="stepper-progress">
+                <div class="stepper-line"></div>
+                <div class="stepper-line-fill" id="stepper-fill"></div>
+                <div class="step-indicator active" id="ind-1">1</div>
+                <div class="step-indicator" id="ind-2">2</div>
+                <div class="step-indicator" id="ind-3">3</div>
+            </div>
+
+            <form id="registration-form" onsubmit="submitForm(event)">
+                <div class="form-section active" id="step-1">
+                    <div class="form-section-title">Student Details</div>
+                    <label>Student's Full Name</label>
+                    <input type="text" id="fullName" required placeholder="Enter full name">
+
+                    <label>Gender</label>
+                    <div class="gender-segmented" id="gender-selection-group">
+                        <input type="radio" id="boy" name="gender" value="Boy" required> <label for="boy"
+                            id="lbl-boy">Boy</label>
+                        <input type="radio" id="girl" name="gender" value="Girl"> <label for="girl"
+                            id="lbl-girl">Girl</label>
+                    </div>
+
+                    <label>Class</label>
+                    <select id="class-dropdown" required></select>
+
+                    <label>School Name</label>
+                    <input type="text" id="schoolName" required placeholder="Enter school name">
+
+                    <div class="stepper-nav"><button type="button" class="nav-btn nav-btn-next" style="flex: 1;"
+                            onclick="nextStep(1)">Next Step &#8594;</button></div>
+                </div>
+
+                <div class="form-section" id="step-2">
+                    <div class="form-section-title">Contact & Location</div>
+                    <label>Zone</label>
+                    <select id="zone-dropdown" required>
+                        <option value="" disabled selected>Select your Zone</option>
+                    </select>
+
+                    <label>Place</label>
+                    <input type="text" id="place" required placeholder="Enter city or town">
+
+                    <label>Phone Number</label>
+                    <div class="phone-input-group">
+                        <select id="phone-code" onchange="syncWhatsApp()">
+                            <option value="91">+91</option>
+                            <option value="971">+971</option>
+                            <option value="966">+966</option>
+                        </select>
+                        <input type="tel" id="phone" required placeholder="Mobile number" pattern="[0-9]{7,15}"
+                            maxlength="15" oninput="this.value = this.value.replace(/[^0-9]/g, ''); syncWhatsApp();">
+                    </div>
+
+                    <div class="checkbox-group"><input type="checkbox" id="sameAsPhone"
+                            onchange="toggleWhatsApp()"><label for="sameAsPhone">WhatsApp is same as Phone</label></div>
+
+                    <label>WhatsApp Number</label>
+                    <div class="phone-input-group">
+                        <select id="wa-code">
+                            <option value="91">+91</option>
+                            <option value="971">+971</option>
+                            <option value="966">+966</option>
+                        </select>
+                        <input type="tel" id="whatsapp" required placeholder="WhatsApp number" pattern="[0-9]{7,15}"
+                            maxlength="15" oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+                    </div>
+
+                    <div class="stepper-nav">
+                        <button type="button" class="nav-btn nav-btn-back" onclick="prevStep(2)">&#8592; Back</button>
+                        <button type="button" class="nav-btn nav-btn-next" onclick="nextStep(2)">Next Step
+                            &#8594;</button>
+                    </div>
+                </div>
+
+                <div class="form-section payment-section" id="step-3">
+                    <div class="form-section-title">Payment & Submit</div>
+
+                    <label>Registration Fee</label>
+                    <div id="display-fee"
+                        style="font-size: 26px; font-weight: 900; color: #38a169; margin-bottom: 20px;">₹0</div>
+
+                    <div id="master-payment-section">
+                        <label id="payment-method-label">Payment Method</label>
+                        <select id="payment-method" required onchange="togglePaymentSection()">
+                            <option value="" disabled selected>Choose how to pay</option>
+                            <option value="UPI">Pay via UPI Now</option>
+                            <option value="Cash">Pay Cash at Venue</option>
+                        </select>
+
+                        <div id="upi-section" class="hidden"
+                            style="margin-top: 25px; padding: 25px; border-radius: 16px; border: 1px solid #e2e8f0; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.02);">
+                            <a id="upi-pay-btn" href="#" class="register-btn"
+                                style="background: linear-gradient(135deg, #38a169 0%, #2f855a 100%); text-decoration: none; display: inline-block; margin-bottom: 30px; box-shadow: 0 10px 25px -5px rgba(56, 161, 105, 0.4);">
+                                💳 Pay ₹<span id="btn-fee-amount">0</span> via UPI App
+                            </a>
+                            <img id="upi-qr-image" src="" alt="Dynamic UPI QR Code"
+                                style="max-width: 160px; border-radius: 16px; margin-bottom: 20px; border: 1px solid #cbd5e0; display: block; margin: 0 auto; background: white; padding: 10px;">
+
+                            <div class="upi-copy-box">
+                                <div class="upi-row">
+                                    <div style="display:flex; flex-direction:column;"><span
+                                            style="font-size:11px; font-weight:800; text-transform:uppercase; margin-bottom: 2px;">UPI
+                                            ID</span><span id="display-upi-id">Not Provided</span></div><button
+                                        type="button" class="copy-btn"
+                                        onclick="copyText('display-upi-id')">Copy</button>
+                                </div>
+                                <div style="border-top: 1px dashed #e2e8f0; margin: 15px 0;"></div>
+                                <div class="upi-row">
+                                    <div style="display:flex; flex-direction:column;"><span
+                                            style="font-size:11px; font-weight:800; text-transform:uppercase; margin-bottom: 2px;">UPI
+                                            Number</span><span id="display-upi-number">Not Provided</span></div><button
+                                        type="button" class="copy-btn"
+                                        onclick="copyText('display-upi-number')">Copy</button>
+                                </div>
+                            </div>
+
+                            <label style="text-align: left; font-size: 13px; margin-top: 25px;">UPI Transaction ID
+                                (12-digit UTR) *</label>
+                            <input type="text" id="transaction-id" placeholder="e.g. 312345678901" pattern="[0-9]{12}"
+                                maxlength="12" oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+
+                            <label
+                                style="text-align: left; font-size: 13px; margin-top: 20px; margin-bottom: 4px;">Upload
+                                Payment Screenshot *</label>
+                            <input type="file" id="payment-screenshot" accept="image/*"
+                                style="border: 2px dashed #cbd5e0; padding: 15px; border-radius: 12px; cursor: pointer;">
+                        </div>
+                    </div>
+
+                    <div class="stepper-nav" style="flex-direction: column;">
+                        <button type="submit" class="submit-btn" id="final-submit-btn">Complete Registration</button>
+                        <button type="button" class="nav-btn nav-btn-back" onclick="prevStep(3)"
+                            style="width: 100%; margin-top: -10px;">&#8592; Back</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div id="success-screen" class="hidden">
+            <svg class="success-checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                <circle class="check-circle" cx="26" cy="26" r="25" fill="none" />
+                <path class="check-icon" fill="none" stroke="#38a169" stroke-width="4" stroke-linecap="round"
+                    d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+            </svg>
+            <h2 style="color: #1a365d; margin-bottom: 10px; font-size: 26px; font-weight: 900; letter-spacing: -0.5px;">
+                Registration Successful!</h2>
+
+            <div class="digital-ticket" id="ticket-capture-area">
+                <div
+                    style="text-align: center; border-bottom: 2px dashed #cbd5e0; padding-bottom: 20px; margin-bottom: 20px;">
+                    <img src="./assets/Wisdom students logo.png" alt="Wisdom Students Logo" crossorigin="anonymous"
+                        style="max-height: 45px; margin-bottom: 8px;" id="ticket-logo"
+                        onerror="this.style.display='none'">
+                    <div
+                        style="font-size: 12px; font-weight: 900; color: #4a5568; letter-spacing: 2px; text-transform: uppercase;">
+                        Kozhikode South</div>
+                </div>
+                <div class="ticket-row"
+                    style="background: rgba(49, 130, 206, 0.1); padding: 16px; border-radius: 12px; margin-bottom: 20px;">
+                    <span class="ticket-label" style="color: #2b6cb0;">Reg No.</span><span id="ticket-id"
+                        class="ticket-value" style="color: #2b6cb0; font-size: 20px;">Generating...</span>
+                </div>
+                <div class="ticket-row"><span class="ticket-label">Student</span><span id="ticket-name"
+                        class="ticket-value">Name</span></div>
+                <div class="ticket-row"><span class="ticket-label">Camp</span><span id="ticket-camp"
+                        class="ticket-value">Camp Name</span></div>
+                <div class="ticket-row" id="row-ticket-date" style="display: none;"><span
+                        class="ticket-label">Date</span><span id="ticket-date" class="ticket-value"></span></div>
+                <div class="ticket-row" id="row-ticket-location" style="display: none;"><span
+                        class="ticket-label">Venue</span><span id="ticket-location" class="ticket-value"
+                        style="font-size: 14px; text-align: right; max-width: 60%; line-height: 1.4;"></span></div>
+                <div style="border-top: 2px dashed #cbd5e0; margin: 20px 0;"></div>
+                <div class="ticket-row"><span class="ticket-label">Amount</span><span id="ticket-amount"
+                        class="ticket-value" style="color: #d53f8c; font-size: 18px;">₹0</span></div>
+                <div id="ticket-cash-instruction"
+                    style="display: none; margin-top: 20px; padding-top: 15px; border-top: 2px dashed #cbd5e0; font-size: 15px; color: #2d3748; text-align: center; font-family: 'Manjari', sans-serif; line-height: 1.6; font-weight: 700;">
+                </div>
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <img id="ticket-qr-code" src="" alt="Ticket QR"
+                        style="max-width: 130px; border-radius: 12px; border: 2px solid #e2e8f0; padding: 5px; background: white; display: none; margin: 0 auto;">
+                </div>
+            </div>
+
+            <button class="download-btn" onclick="downloadTicket(false)">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round" viewBox="0 0 24 24">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Save Ticket Image
+            </button>
+
+            <p id="dynamic-next-steps"
+                style="color: #4a5568; margin-bottom: 25px; line-height: 1.6; font-size: 16px; font-weight: 600;"></p>
+            <button class="download-btn" onclick="goBackFromSuccess()"
+                style="background: transparent; border: none; box-shadow: none; color: #718096;">← Back to Home</button>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <img src="./assets/ST LOGO WHITE.png" alt="Logo" style="max-height: 30px; margin-bottom: 15px;"
+                    class="footer-logo" onerror="this.style.display='none'">
+                <p style="color: white; font-weight: 900; margin-bottom: 8px;">Kozhikode South Committee</p>
+                <p>WISDOM CENTRE, DISTRICT OFFICE,<br> BURAQ PLAZA, CHALAPPURAM,<br>KOZHIKKODE 673002</p>
+                <p style="margin-top: 10px; color: #60a5fa; font-weight: 600;">wisdomstudentsclts@gmail.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>Useful Links</h4>
+                <ul>
+                    <li><a href="https://wisdomstudents-calicutsouth.netlify.app/"
+                            target="_blank">Wisdomstudents-calicutsouth</a></li>
+                    <li><a href="https://peaceradio.com/" target="_blank">Peaceradio.com</a></li>
+                    <li><a href="https://zameelapp.com/applink" target="_blank">Zameel App</a></li>
+                    <li><a href="https://jamiaalhind.com" target="_blank">Jamia Al Hind</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Get In Touch</h4>
+                <p>Follow our social media</p>
+                <div class="footer-socials">
+                    <a href="https://www.facebook.com/wisdomKozhikode" target="_blank">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/wisdomkkd" target="_blank">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="https://youtube.com/@wisdomkozhikode" target="_blank">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path
+                                d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z">
+                            </path>
+                            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Admin Access</h4>
+                <p>For authorized coordinators to manage the App</p>
+                <a href="dashboard.html"
+                    style="display: inline-block; margin-top: 15px; background: rgba(255,255,255,0.05); color: white; padding: 12px 20px; border-radius: 12px; text-decoration: none; font-size: 14px; font-weight: 800; border: 1px solid rgba(255,255,255,0.2);">Coordinator
+                    Portal</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-inner">
+                <div style="opacity: 0.8;">© 2026 Wisdom Students Kozhikode South.</div>
+                <div>
+                    <a href="terms.html">Term of Use</a> &nbsp;|&nbsp;
+                    <a href="privacy.html">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <div id="custom-toast"></div>
+
+    <script src="./js/config.js?v=999"></script>
+    <script src="./js/index.js?v=999"></script>
+
+</body>
+
+</html>

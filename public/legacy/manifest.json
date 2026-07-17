@@ -1,0 +1,23 @@
+{
+  "name": "Wisdom Students Kozhikode South",
+  "short_name": "Wisdom Students KKD South",
+  "description": "Event management and registration platform for Wisdom Students Kozhikode South.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1a365d",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
